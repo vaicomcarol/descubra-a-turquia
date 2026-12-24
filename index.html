@@ -257,6 +257,24 @@ footer img{height:34px;width:auto}footer a{color:#fff}
 .dt em{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(224,189,119,.22);color:var(--ouro);border-radius:999px;padding:3px 9px;margin-left:8px}
 .dt tbody tr:not(.mes):hover td{background:rgba(255,255,255,.06)}
 @media(max-width:520px){.dt{font-size:15px}.dt td,.dt thead th,.dt tr.mes th{padding-left:10px;padding-right:10px}.dt em{display:none}}
+.car{margin-top:34px}
+.car-nav{display:flex;align-items:center;justify-content:center;gap:20px}
+.car-b{width:52px;height:52px;border-radius:50%;border:2px solid var(--limao);background:transparent;color:var(--limao);font-size:24px;cursor:pointer;font-family:inherit}
+.car-b:hover{background:var(--limao);color:var(--navy-dd)}
+.car-b:disabled{opacity:.3;cursor:default;background:transparent;color:var(--limao)}
+.car-n{font-family:var(--cond);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:20px;min-width:120px;text-align:center}
+.car-h{text-align:center;color:var(--mut);font-size:15px;margin:10px 0 18px}
+.track{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;transition:height .35s}
+.track::-webkit-scrollbar{display:none}
+.track .drow,.track .drow:nth-of-type(even){flex:0 0 100%;min-width:0;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;margin:0;padding:8px 20px 46px;opacity:1!important;translate:none!important;transform:none!important}
+.track .drow .main,.track .drow .small{opacity:1!important;scale:1!important;translate:none!important;rotate:none!important}
+.track .drow .main img{clip-path:none!important;scale:1!important;translate:none!important}
+.track .drow .dnum{opacity:1!important;translate:none!important}
+.track .drow .small img{scale:1!important;translate:none!important}
+.track .drow .ph{order:0!important;width:100%;min-width:0}
+.track .drow .ph .main,.track .drow .ph .main.arch{aspect-ratio:4/3!important;border-radius:30px!important;width:100%}
+.track .drow .ph .small{width:34%;right:10px!important;left:auto!important;bottom:-24px}
+@media(min-width:901px){.track .drow,.track .drow:nth-of-type(even){grid-template-columns:1fr 1fr!important}}
 </style>
 </head>
 <body>
@@ -343,7 +361,11 @@ footer img{height:34px;width:auto}footer a{color:#fff}
     <h2 class="h2">Dia a dia da viagem</h2>
     <p class="lead">Do pouso em Istambul ao voo de volta.</p>
     
-    <article class="drow rv">
+    <div class="car">
+      <div class="car-nav"><button type="button" class="car-b" data-d="-1" aria-label="Dia anterior">&larr;</button><span class="car-n" aria-live="polite">Dia 1 de 8</span><button type="button" class="car-b" data-d="1" aria-label="Próximo dia">&rarr;</button></div>
+      <p class="car-h">Arraste para o lado para passar os dias</p>
+      <div class="track">
+<article class="drow rv">
       <div class="ph"><div class="main"><img loading="lazy" src="img/dia1-istambul.jpg" alt="Istambul ao entardecer"></div></div>
       <div><div class="dnum">1</div><div class="dk">Dia 1 · Chegada</div><h3>Chegada a Istambul</h3><p>Você pousa em qualquer horário e já tem traslado esperando até o hotel. A primeira noite é para respirar a cidade que fica entre dois continentes.</p><div class="tags"><span class="tg l">Traslado incluído</span><span class="tg">Noite em Istambul</span></div></div>
     </article>
@@ -353,7 +375,7 @@ footer img{height:34px;width:auto}footer a{color:#fff}
     </article>
     <article class="drow rv">
       <div class="ph"><div class="main arch"><img loading="lazy" src="img/dia3-capadocia.jpg" alt="Paisagem da Capadócia"></div></div>
-      <div><div class="dnum">3</div><div class="dk">Dia 3 · Estrada</div><h3>Ancara e a chegada à Capadócia</h3><p>Saída de ônibus para Ancara e depois Capadócia. São de 10 a 12 horas, com paradas no caminho: uma para visitar o Museu das Civilizações da Anatólia e outra para o almoço. Se preferir, você pode trocar a estrada por um <b>voo de cerca de 1 hora até a Capadócia</b>, com os traslados: é opcional e pago à parte.</p><div class="tags"><span class="tg l">Jantar incluído</span><span class="tg">10 a 12 h de ônibus</span><span class="tg l">Opção em avião</span></div></div>
+      <div><div class="dnum">3</div><div class="dk">Dia 3 · Estrada</div><h3>Ancara e a chegada à Capadócia</h3><p>Saída de ônibus para Ancara e depois Capadócia. São de 10 a 12 horas, com paradas no caminho: uma para visitar o Museu das Civilizações da Anatólia e outra para o almoço. Se preferir, você pode trocar a estrada por um <b>voo de cerca de 1 hora até a Capadócia</b>, com os traslados: é opcional e pago à parte. Nas saídas de verão, essa opção inclui ainda um passeio pelo lado asiático de Istambul, com <b>almoço</b>.</p><div class="tags"><span class="tg l">Jantar incluído</span><span class="tg">10 a 12 h de ônibus</span><span class="tg l">Opção em avião</span></div></div>
     </article>
     <article class="drow rv">
       <div class="ph"><div class="main"><img loading="lazy" src="img/dia4-baloes.jpg" alt="Balões sobre a Capadócia"></div><div class="small"><img loading="lazy" src="img/dia4-subterranea.jpg" alt="Cidade subterrânea"></div></div>
@@ -365,7 +387,7 @@ footer img{height:34px;width:auto}footer a{color:#fff}
     </article>
     <article class="drow rv">
       <div class="ph"><div class="main"><img loading="lazy" src="img/dia6-pamukkale.jpg" alt="Terraços brancos de Pamukkale"></div><div class="small"><img loading="lazy" src="img/dia6-efeso.jpg" alt="Biblioteca de Celso, em Éfeso"></div></div>
-      <div><div class="dnum">6</div><div class="dk">Dia 6 · Pamukkale e Éfeso</div><h3>O castelo de algodão e a cidade romana</h3><p>Os terraços brancos de Hierápolis e Pamukkale de manhã, e Éfeso à tarde, com a Biblioteca de Celso e o Grande Teatro. À noite, voo de Esmirna para Istambul.</p><div class="tags"><span class="tg l">Voo incluído</span><span class="tg">Hierápolis</span><span class="tg">Éfeso</span></div></div>
+      <div><div class="dnum">6</div><div class="dk">Dia 6 · Pamukkale e Éfeso</div><h3>O castelo de algodão e a cidade romana</h3><p>Você acorda em Pamukkale. Depois do café da manhã, visita Hierápolis e os terraços brancos, e à tarde segue para Éfeso, com a Biblioteca de Celso e o Grande Teatro. À noite, voo de Esmirna para Istambul.</p><div class="tags"><span class="tg l">Voo incluído</span><span class="tg">Hierápolis</span><span class="tg">Éfeso</span></div></div>
     </article>
     <article class="drow rv">
       <div class="ph"><div class="main"><img loading="lazy" src="img/dia7-bosforo.jpg" alt="Bósforo, em Istambul"></div></div>
@@ -375,6 +397,8 @@ footer img{height:34px;width:auto}footer a{color:#fff}
       <div class="ph"><div class="main arch"><img loading="lazy" src="img/dia8-istambul.jpg" alt="Istambul"></div></div>
       <div><div class="dnum">8</div><div class="dk">Dia 8 · Volta</div><h3>Saída de Istambul</h3><p>Café da manhã e traslado ao aeroporto para o voo de volta. Fim dos serviços, com a mala cheia de histórias.</p><div class="tags"><span class="tg l">Traslado incluído</span></div></div>
     </article>
+          </div>
+    </div>
     <p class="note rv">Passeios opcionais, pagos à parte: balão na Capadócia, show folclórico, hotel-caverna, voo para a Capadócia e o <b>Istambul My Way</b>, um dia de passeio privativo com guia em português, para reservar no seu dia livre.</p>
   </div>
 </section>
@@ -416,13 +440,14 @@ footer img{height:34px;width:auto}footer a{color:#fff}
           <li>Transporte do circuito em micro-ônibus ou ônibus com ar-condicionado</li>
           <li>Visitas do roteiro, com ingressos</li>
           <li>Guias locais e taxa de hospedagem</li>
-        </ul>
+          <li>Se escolher a opção de avião no dia 3, paga à parte, nas saídas de verão: 1 almoço neste dia</li>
+      </ul>
       </div>
       <div class="box no">
         <h3>Não incluído</h3>
         <ul>
           <li>Voo internacional do Brasil a Istambul (podemos reservar, se você preferir, ou sugerir um voo adequado)</li>
-          <li>Almoços</li>
+          <li>Almoços (exceto o do dia 3 na opção de avião, nas saídas de verão)</li>
           <li>Gorjetas obrigatórias: 15 euros por pessoa ao guia e 5 euros ao motorista</li>
           <li>Passeios opcionais</li>
           <li>Bebidas, despesas pessoais e seguro-viagem</li>
@@ -587,6 +612,19 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
   }
   addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});
   addEventListener("resize",run);run();
+})();
+</script>
+<script>
+(function(){
+  const t=document.querySelector(".track"),sl=[...t.children],n=document.querySelector(".car-n"),bs=[...document.querySelectorAll(".car-b")];
+  let cur=0;
+  const fit=()=>{t.style.height=sl[cur].offsetHeight+"px"};
+  const upd=()=>{cur=Math.max(0,Math.min(sl.length-1,Math.round(t.scrollLeft/t.clientWidth)));n.textContent="Dia "+(cur+1)+" de "+sl.length;bs[0].disabled=cur===0;bs[1].disabled=cur===sl.length-1;fit()};
+  bs.forEach(b=>b.addEventListener("click",()=>t.scrollTo({left:(cur+Number(b.dataset.d))*t.clientWidth,behavior:"smooth"})));
+  t.addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});
+  addEventListener("resize",()=>{t.scrollLeft=cur*t.clientWidth;upd()});
+  t.querySelectorAll("img").forEach(i=>i.addEventListener("load",fit));
+  upd();
 })();
 </script>
 </body>
